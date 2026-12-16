@@ -1,41 +1,19 @@
-Imagen Docker de la web biblioteca-web (Apache + PHP 8.2) para desplegarla en cualquier servidor con Docker.
-Autor/a: <tu nombre> · 2º DAW · Despliegue de Aplicaciones Web
+git submodule add <url> <carpeta>
 
-## Requisitos
+git clone --recurse-submodules <url>
 
-- Docker Engine
-- Git
+git submodule update --init
 
-## Estructura
+git rm <archivo>
 
-- `apache/Dockerfile`: imagen de la web con Apache, PHP 8.2 y la extensión pdo_mysql.
-- `apache/biblioteca-web/`: la web; tiene su propio repositorio, por eso no está aquí y se clona aparte.
+docker build -t <imagen> -f <ruta>/Dockerfile .
 
-## Puesta en marcha
+docker compose up -d --build
 
-1. Clonar:
+docker compose ps · logs · exec
 
-```
-git clone https://github.com/<tu-usuario-github>/docker-app.git
-cd docker-app/apache
-git clone https://github.com/AnaFlames/biblioteca-web.git
-```
+docker compose down · down -v
 
-2. Construir y arrancar:
+git tag -a <versión> -m "<mensaje>"
 
-```
-docker build -t my-php-image .
-docker run -d --name my-php-container -p 8090:80 my-php-image
-```
-
-3. Abrir `http://<IP-del-servidor>:8090`.
-
-## Puertos
-
-| Servidor | Contenedor | Servicio |
-|----------|------------|----------|
-| 8090     | 80         | Apache (web) |
-
-## Pendiente
-
-- La base de datos MySQL: la página Libros todavía no funciona# docker-app
+git push --tags

@@ -1,2 +1,2 @@
 FROM mysql:8.4
-COPY biblioteca.sql /docker-entrypoint-initdb.d/
+COPY biblioteca-web/bd/biblioteca.sql /docker-entrypoint-initdb.d/
